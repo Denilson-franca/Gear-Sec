@@ -5,6 +5,8 @@ import { useRef, useState } from "react"
 import { Send, Mail, Linkedin } from "lucide-react"
 import { useLanguage } from "./language-provider"
 
+const CONTACT_EMAIL = "gearsec@gearsec.com.br"
+
 export function ContactSection() {
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, margin: "-100px" })
@@ -17,26 +19,40 @@ export function ContactSection() {
 
     const form = e.currentTarget
     const formData = new FormData(form)
-    const data = {
-      name: formData.get("name") as string,
-      email: formData.get("email") as string,
-      company: formData.get("company") as string,
-      message: formData.get("message") as string,
-      website: formData.get("website") as string,
+
+    if (((formData.get("website") as string) || "").trim() !== "") {
+      form.reset()
+      setIsSubmitting(false)
+      return
     }
 
+    const name = ((formData.get("name") as string) || "").trim()
+    const email = ((formData.get("email") as string) || "").trim()
+    const company = ((formData.get("company") as string) || "").trim()
+    const message = ((formData.get("message") as string) || "").trim()
+
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Accept: "application/json",
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          Nome: name,
+          "E-mail": email,
+          Empresa: company || "Não informada",
+          Mensagem: message,
+          _replyto: email,
+          _subject: `Novo contato pelo site - ${name}`,
+          _template: "table",
+          _captcha: "false",
+        }),
       })
 
-      const result = await response.json()
+      const result = await response.json().catch(() => ({}))
 
-      if (response.ok) {
+      if (response.ok && String(result.success) === "true") {
         alert(t.contact.alerts.success)
         form.reset()
       } else {
