@@ -10,9 +10,9 @@ export function GearLogo({ size = "default" }: { size?: "small" | "default" | "l
   return (
     <div className="flex items-center justify-center">
       <span 
-        className={`font-[var(--font-orbitron)] ${sizeClasses[size]} font-bold text-[#ff1a5c] drop-shadow-[0_0_20px_rgba(255,26,92,0.8)] [text-shadow:0_0_30px_rgba(255,26,92,0.5)]`}
+        className={`font-display ${sizeClasses[size]} font-extrabold tracking-tight text-white`}
       >
-        Gear Sec
+        Gear<span className="text-[#ff1a5c]">Sec</span>
       </span>
     </div>
   )

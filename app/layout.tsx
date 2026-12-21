@@ -1,12 +1,14 @@
 import type { Metadata } from 'next'
-import { Orbitron, Inter } from 'next/font/google'
+import { Archivo, Inter } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { LanguageProvider } from '@/components/gear-sec/language-provider'
+import { AnimatedBackground } from '@/components/gear-sec/animated-background'
 
-const orbitron = Orbitron({ 
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: '--font-orbitron'
+  weight: ["500", "700", "800"],
+  variable: '--font-archivo'
 });
 
 const inter = Inter({ 
@@ -35,7 +37,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" className="dark">
-      <body className={`${orbitron.variable} ${inter.variable} font-sans antialiased bg-[#0a0a0a] text-white`}>
+      <body className={`${archivo.variable} ${inter.variable} font-sans antialiased bg-[#0a0a0a] text-white`}>
+        <AnimatedBackground />
         <LanguageProvider>{children}</LanguageProvider>
         <Analytics />
       </body>

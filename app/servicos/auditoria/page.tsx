@@ -48,7 +48,7 @@ const reportContents = [
 
 export default function AuditoriaPage() {
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white">
+    <div className="relative min-h-screen text-white">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#2a2a2a]">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
@@ -59,7 +59,7 @@ export default function AuditoriaPage() {
             <ArrowLeft className="w-5 h-5" />
             <span className="font-medium">Voltar</span>
           </Link>
-          <span className="font-[var(--font-orbitron)] text-xl font-bold text-[#ff1a5c] drop-shadow-[0_0_20px_rgba(255,26,92,0.8)]">
+          <span className="font-display text-xl font-bold text-[#ff1a5c]">
             Gear Sec
           </span>
         </div>
@@ -77,7 +77,7 @@ export default function AuditoriaPage() {
             <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-[#ff1a5c]/10 flex items-center justify-center border border-[#ff1a5c]/30">
               <Search className="w-10 h-10 text-[#ff1a5c]" />
             </div>
-            <h1 className="font-[var(--font-orbitron)] text-4xl md:text-5xl lg:text-6xl font-bold text-[#ff1a5c] drop-shadow-[0_0_30px_rgba(255,26,92,0.6)] mb-6">
+            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6">
               Auditoria Inteligente
             </h1>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
@@ -96,7 +96,7 @@ export default function AuditoriaPage() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="bg-[#121212]/80 backdrop-blur-sm border border-[#ff1a5c]/20 rounded-2xl p-8 md:p-12 mb-12"
           >
-            <h2 className="font-[var(--font-orbitron)] text-2xl md:text-3xl font-bold text-white mb-6">
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-white mb-6">
               Conhecer para Proteger
             </h2>
             <p className="text-gray-300 text-lg leading-relaxed mb-6">
@@ -117,7 +117,7 @@ export default function AuditoriaPage() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="mb-12"
           >
-            <h2 className="font-[var(--font-orbitron)] text-2xl md:text-3xl font-bold text-white mb-8 text-center">
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-white mb-8 text-center">
               Como Funciona Nossa Auditoria
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -126,10 +126,10 @@ export default function AuditoriaPage() {
                   key={step.number}
                   className="relative bg-[#121212]/80 backdrop-blur-sm border border-[#ff1a5c]/20 rounded-xl p-6 hover:border-[#ff1a5c]/50 transition-all duration-300"
                 >
-                  <span className="absolute -top-3 -left-3 w-10 h-10 rounded-full bg-[#ff1a5c] flex items-center justify-center font-[var(--font-orbitron)] font-bold text-white text-sm">
+                  <span className="absolute -top-3 -left-3 w-10 h-10 rounded-full bg-[#ff1a5c] flex items-center justify-center font-display font-bold text-white text-sm">
                     {step.number}
                   </span>
-                  <h3 className="font-[var(--font-orbitron)] text-lg font-semibold text-white mb-3 mt-2">
+                  <h3 className="font-display text-lg font-semibold text-white mb-3 mt-2">
                     {step.title}
                   </h3>
                   <p className="text-gray-400 text-sm leading-relaxed">
@@ -152,7 +152,7 @@ export default function AuditoriaPage() {
                 <FileText className="w-7 h-7 text-[#ff1a5c]" />
               </div>
               <div>
-                <h2 className="font-[var(--font-orbitron)] text-2xl md:text-3xl font-bold text-white mb-4">
+                <h2 className="font-display text-2xl md:text-3xl font-bold text-white mb-4">
                   Relatório Detalhado
                 </h2>
                 <p className="text-gray-300 leading-relaxed">

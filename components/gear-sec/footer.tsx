@@ -5,7 +5,7 @@ import { GearLogo } from "./gear-logo"
 
 export function Footer() {
   return (
-    <footer id="suporte" className="relative py-12 px-4 bg-[#0a0a0a] border-t border-[#1a1a1a]">
+    <footer id="suporte" className="relative py-12 px-4 bg-[#0a0a0a]/70 backdrop-blur-sm border-t border-[#1a1a1a]">
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Logo */}

@@ -25,7 +25,7 @@ export function AboutSection() {
           >
             <div className="relative flex items-center justify-center">
               <div className="w-48 h-48 rounded-full bg-[#ff1a5c]/10 flex items-center justify-center border border-[#ff1a5c]/30">
-                <Shield className="w-24 h-24 text-[#ff1a5c] drop-shadow-[0_0_20px_rgba(255,26,92,0.6)]" />
+                <Shield className="w-24 h-24 text-[#ff1a5c]" />
               </div>
             </div>
           </motion.div>
@@ -36,7 +36,7 @@ export function AboutSection() {
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <h2 className="font-[var(--font-orbitron)] text-4xl md:text-5xl font-bold text-[#ff1a5c] drop-shadow-[0_0_20px_rgba(255,26,92,0.6)] mb-6">
+            <h2 className="font-display text-3xl md:text-5xl font-extrabold tracking-tight text-white mb-6">
               Sobre Nós
             </h2>
             
@@ -69,7 +69,7 @@ export function AboutSection() {
                   transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}
                   className="text-center"
                 >
-                  <div className="font-[var(--font-orbitron)] text-2xl md:text-3xl font-bold text-[#ff1a5c] drop-shadow-[0_0_10px_rgba(255,26,92,0.5)]">
+                  <div className="font-display text-2xl md:text-3xl font-bold text-[#ff1a5c]">
                     {stat.value}
                   </div>
                   <div className="text-xs md:text-sm text-gray-500 mt-1">

@@ -49,7 +49,7 @@ export function SpecialtiesSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="font-[var(--font-orbitron)] text-4xl md:text-5xl font-bold text-[#ff1a5c] drop-shadow-[0_0_20px_rgba(255,26,92,0.6)] mb-4">
+          <h2 className="font-display text-3xl md:text-5xl font-extrabold tracking-tight text-white mb-4">
             Nossa Atuação e Especialidades
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto">
@@ -76,7 +76,7 @@ export function SpecialtiesSection() {
                 </div>
 
                 {/* Content */}
-                <h3 className="font-[var(--font-orbitron)] text-xl font-semibold text-white mb-3 group-hover:text-[#ff1a5c] transition-colors duration-300">
+                <h3 className="font-display text-xl font-semibold text-white mb-3 group-hover:text-[#ff1a5c] transition-colors duration-300">
                   {item.title}
                 </h3>
                 <p className="text-gray-400 text-sm leading-relaxed">

@@ -19,6 +19,7 @@ type Translation = {
   }
   hero: {
     tagline: string
+    subtitle: string
   }
   specialties: {
     title: string
@@ -95,6 +96,7 @@ export const translations: Record<Language, Translation> = {
     },
     hero: {
       tagline: "Gear Sec – Segurança Cibernética",
+      subtitle: "Pentest, gestão de vulnerabilidades e consultoria em segurança da informação para proteger a infraestrutura crítica da sua empresa.",
     },
     specialties: {
       title: "Nossa Atuação e Especialidades",
@@ -236,6 +238,7 @@ export const translations: Record<Language, Translation> = {
     },
     hero: {
       tagline: "Gear Sec – Cybersecurity",
+      subtitle: "Penetration testing, vulnerability management and information security consulting to protect your company's critical infrastructure.",
     },
     specialties: {
       title: "Our Work and Specialties",
@@ -377,6 +380,7 @@ export const translations: Record<Language, Translation> = {
     },
     hero: {
       tagline: "Gear Sec – Seguridad Cibernética",
+      subtitle: "Pentest, gestión de vulnerabilidades y consultoría en seguridad de la información para proteger la infraestructura crítica de su empresa.",
     },
     specialties: {
       title: "Nuestra Actuación y Especialidades",

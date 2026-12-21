@@ -54,7 +54,7 @@ export function ServicesSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="font-[var(--font-orbitron)] text-4xl md:text-5xl font-bold text-[#ff1a5c] drop-shadow-[0_0_20px_rgba(255,26,92,0.6)] mb-4">
+          <h2 className="font-display text-3xl md:text-5xl font-extrabold tracking-tight text-white mb-4">
             Nossos Serviços
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto">
@@ -74,7 +74,7 @@ export function ServicesSection() {
             >
               <div className="relative bg-[#121212]/80 backdrop-blur-sm border border-[#ff1a5c]/20 rounded-xl p-6 h-full overflow-hidden transition-all duration-500 hover:border-[#ff1a5c]/60 hover:shadow-[0_0_30px_rgba(255,26,92,0.2)]">
                 {/* Number watermark */}
-                <span className="absolute -right-4 -top-4 font-[var(--font-orbitron)] text-[120px] font-bold text-[#ff1a5c]/5 select-none pointer-events-none">
+                <span className="absolute -right-4 -top-4 font-display text-[120px] font-bold text-[#ff1a5c]/5 select-none pointer-events-none">
                   {service.number}
                 </span>
 
@@ -86,7 +86,7 @@ export function ServicesSection() {
                 </div>
 
                 {/* Content */}
-                <h3 className="font-[var(--font-orbitron)] text-xl font-semibold text-white mb-3 group-hover:text-[#ff1a5c] transition-colors duration-300">
+                <h3 className="font-display text-xl font-semibold text-white mb-3 group-hover:text-[#ff1a5c] transition-colors duration-300">
                   {service.title}
                 </h3>
                 <p className="text-gray-400 text-sm leading-relaxed mb-6">

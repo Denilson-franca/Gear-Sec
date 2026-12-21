@@ -75,7 +75,7 @@ export function Sidebar() {
                   onClick={() => scrollToSection(item.href)}
                   className="w-full flex items-center gap-3 px-3 py-3 rounded-lg text-gray-400 hover:text-[#ff1a5c] hover:bg-[#ff1a5c]/10 transition-all duration-300 group"
                 >
-                  <item.icon className="w-5 h-5 group-hover:drop-shadow-[0_0_8px_rgba(255,26,92,0.8)]" />
+                  <item.icon className="w-5 h-5" />
                   <span className="font-medium">{item.label}</span>
                 </button>
               </motion.li>

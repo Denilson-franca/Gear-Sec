@@ -80,7 +80,7 @@
 @theme inline {
   --font-sans: var(--font-inter), 'Inter', sans-serif;
   --font-mono: 'Geist Mono', 'Geist Mono Fallback';
-  --font-orbitron: var(--font-orbitron), 'Orbitron', sans-serif;
+  --font-display: var(--font-archivo), 'Archivo', var(--font-inter), sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -128,6 +128,10 @@
   }
   body {
     @apply bg-background text-foreground;
+    letter-spacing: -0.005em;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
   }
 }
 

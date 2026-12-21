@@ -59,7 +59,7 @@ export function ContactSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="font-[var(--font-orbitron)] text-4xl md:text-5xl font-bold text-[#ff1a5c] drop-shadow-[0_0_20px_rgba(255,26,92,0.6)] mb-4">
+          <h2 className="font-display text-3xl md:text-5xl font-extrabold tracking-tight text-white mb-4">
             Contato
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto">
@@ -76,7 +76,7 @@ export function ContactSection() {
             className="space-y-8"
           >
             <div>
-              <h3 className="font-[var(--font-orbitron)] text-2xl font-semibold text-white mb-6">
+              <h3 className="font-display text-2xl font-semibold text-white mb-6">
                 Fale Conosco
               </h3>
               <p className="text-gray-400 leading-relaxed">
