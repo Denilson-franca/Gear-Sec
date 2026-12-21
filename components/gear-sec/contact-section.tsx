@@ -5,7 +5,7 @@ import { useRef, useState } from "react"
 import { Send, Mail, Linkedin } from "lucide-react"
 import { useLanguage } from "./language-provider"
 
-const CONTACT_EMAIL = "gearsec@gearsec.com.br"
+const FORMSUBMIT_ID = "6582fc385d101912e4be6da15ef0860e"
 
 export function ContactSection() {
   const ref = useRef<HTMLDivElement>(null)
@@ -32,7 +32,7 @@ export function ContactSection() {
     const message = ((formData.get("message") as string) || "").trim()
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+      const response = await fetch(`https://formsubmit.co/ajax/${FORMSUBMIT_ID}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
