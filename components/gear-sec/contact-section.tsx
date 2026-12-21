@@ -3,11 +3,13 @@
 import { motion, useInView } from "framer-motion"
 import { useRef, useState } from "react"
 import { Send, Mail, Linkedin } from "lucide-react"
+import { useLanguage } from "./language-provider"
 
 export function ContactSection() {
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, margin: "-100px" })
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const { t } = useLanguage()
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -35,13 +37,13 @@ export function ContactSection() {
       const result = await response.json()
 
       if (response.ok) {
-        alert("Mensagem enviada com sucesso! Entraremos em contato em breve.")
+        alert(t.contact.alerts.success)
         form.reset()
       } else {
-        alert(result.error || "Erro ao enviar mensagem. Tente novamente.")
+        alert(t.contact.alerts.error)
       }
     } catch {
-      alert("Erro ao enviar mensagem. Verifique sua conexão e tente novamente.")
+      alert(t.contact.alerts.connectionError)
     } finally {
       setIsSubmitting(false)
     }
