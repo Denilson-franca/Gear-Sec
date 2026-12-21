@@ -1,94 +1,80 @@
 import { NextResponse } from "next/server"
+import nodemailer from "nodemailer"
+
+export const runtime = "nodejs"
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const MAX_LEN = { name: 120, email: 200, company: 160, message: 5000 }
+
+const clean = (value: unknown, max: number) =>
+  typeof value === "string" ? value.replace(/[\r\n]+/g, " ").trim().slice(0, max) : ""
 
 export async function POST(request: Request) {
+  let body: Record<string, unknown>
   try {
-    const body = await request.json()
-    const { name, email, company, message } = body
+    body = await request.json()
+  } catch {
+    return NextResponse.json({ error: "Requisição inválida" }, { status: 400 })
+  }
 
-    // Validate required fields
-    if (!name || !email || !message) {
-      return NextResponse.json(
-        { error: "Nome, e-mail e mensagem são obrigatórios" },
-        { status: 400 }
-      )
-    }
+  if (typeof body.website === "string" && body.website.trim() !== "") {
+    return NextResponse.json({ success: true })
+  }
 
-    // Email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    if (!emailRegex.test(email)) {
-      return NextResponse.json(
-        { error: "E-mail inválido" },
-        { status: 400 }
-      )
-    }
+  const name = clean(body.name, MAX_LEN.name)
+  const email = clean(body.email, MAX_LEN.email)
+  const company = clean(body.company, MAX_LEN.company)
+  const message = typeof body.message === "string" ? body.message.trim().slice(0, MAX_LEN.message) : ""
 
-    // Send email using Resend or another email service
-    // For now, we'll use a simple fetch to a mailto link workaround
-    // In production, you should use a service like Resend, SendGrid, or Nodemailer
-    
-    const emailContent = `
-Nova mensagem de contato - Gear Sec
+  if (!name || !email || !message) {
+    return NextResponse.json({ error: "Nome, e-mail e mensagem são obrigatórios" }, { status: 400 })
+  }
+  if (!EMAIL_RE.test(email)) {
+    return NextResponse.json({ error: "E-mail inválido" }, { status: 400 })
+  }
 
-Nome: ${name}
-E-mail: ${email}
-Empresa: ${company || "Não informada"}
+  const text = [
+    "Nova mensagem de contato - Gear Sec",
+    "",
+    `Nome: ${name}`,
+    `E-mail: ${email}`,
+    `Empresa: ${company || "Não informada"}`,
+    "",
+    "Mensagem:",
+    message,
+  ].join("\n")
+  const subject = `Novo contato pelo site - ${name}`
 
-Mensagem:
-${message}
-    `.trim()
+  const smtpUser = process.env.ZOHO_SMTP_USER
+  const smtpPass = process.env.ZOHO_SMTP_PASS
+  const to = process.env.CONTACT_EMAIL || smtpUser
 
-    // Destinatário do e-mail - usa variável de ambiente ou valor padrão
-    const contactEmail = process.env.CONTACT_EMAIL || "delivered@resend.dev"
-
-    // If RESEND_API_KEY is available, use Resend
-    if (process.env.RESEND_API_KEY) {
-      const resendResponse = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          "Authorization": `Bearer ${process.env.RESEND_API_KEY}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from: "Gear Sec <contato@ghostfiap.com.br>",
-          to: [contactEmail],
-          reply_to: email,
-          subject: `Novo Contato - ${name}`,
-          text: emailContent,
-        }),
-      })
-
-      if (!resendResponse.ok) {
-        const errorData = await resendResponse.json()
-        console.error("Resend error:", errorData)
-        return NextResponse.json(
-          { error: "Erro ao enviar e-mail. Tente novamente mais tarde." },
-          { status: 500 }
-        )
-      }
-
-      return NextResponse.json({ 
-        success: true, 
-        message: "Mensagem enviada com sucesso!" 
-      })
-    }
-
-    // Fallback: Log the contact request (in production, configure an email service)
-    console.log("=== NOVO CONTATO ===")
-    console.log(emailContent)
-    console.log("====================")
-
-    // Return success - in production, you should configure RESEND_API_KEY
-    return NextResponse.json({ 
-      success: true, 
-      message: "Mensagem enviada com sucesso!",
-      note: "Configure RESEND_API_KEY para envio de e-mails em produção"
-    })
-
-  } catch (error) {
-    console.error("Contact form error:", error)
+  if (!smtpUser || !smtpPass || !to) {
+    console.error("Contact form: ZOHO_SMTP_USER / ZOHO_SMTP_PASS não configurados")
     return NextResponse.json(
-      { error: "Erro interno do servidor" },
-      { status: 500 }
+      { error: "Formulário temporariamente indisponível. Escreva para gearsec@gearsec.com.br." },
+      { status: 503 },
     )
+  }
+
+  const transporter = nodemailer.createTransport({
+    host: process.env.ZOHO_SMTP_HOST || "smtppro.zoho.com",
+    port: Number(process.env.ZOHO_SMTP_PORT || 465),
+    secure: Number(process.env.ZOHO_SMTP_PORT || 465) === 465,
+    auth: { user: smtpUser, pass: smtpPass },
+  })
+
+  try {
+    await transporter.sendMail({
+      from: `"Site Gear Sec" <${smtpUser}>`,
+      to,
+      replyTo: `"${name.replace(/"/g, "")}" <${email}>`,
+      subject,
+      text,
+    })
+    return NextResponse.json({ success: true, message: "Mensagem enviada com sucesso!" })
+  } catch (error) {
+    console.error("Contact form SMTP error:", error)
+    return NextResponse.json({ error: "Erro ao enviar e-mail. Tente novamente mais tarde." }, { status: 500 })
   }
 }

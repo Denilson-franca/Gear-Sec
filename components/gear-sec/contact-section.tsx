@@ -12,13 +12,15 @@ export function ContactSection() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setIsSubmitting(true)
-    
-    const formData = new FormData(e.currentTarget)
+
+    const form = e.currentTarget
+    const formData = new FormData(form)
     const data = {
       name: formData.get("name") as string,
       email: formData.get("email") as string,
       company: formData.get("company") as string,
       message: formData.get("message") as string,
+      website: formData.get("website") as string,
     }
 
     try {
@@ -34,7 +36,7 @@ export function ContactSection() {
 
       if (response.ok) {
         alert("Mensagem enviada com sucesso! Entraremos em contato em breve.")
-        e.currentTarget.reset()
+        form.reset()
       } else {
         alert(result.error || "Erro ao enviar mensagem. Tente novamente.")
       }
@@ -137,6 +139,7 @@ export function ContactSection() {
             transition={{ duration: 0.8, delay: 0.4 }}
           >
             <form onSubmit={handleSubmit} className="space-y-6">
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="name" className="block text-sm text-gray-400 mb-2">Nome</label>
