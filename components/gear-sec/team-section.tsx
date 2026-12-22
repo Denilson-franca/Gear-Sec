@@ -7,7 +7,7 @@ import { Reveal, SectionHeading } from "./ui"
 const team = [
   {
     name: "Denilson França",
-    role: "Fundador e Analista de Segurança da Informação",
+    role: "Fundador · Security Program Coordinator | Vulnerability Management & Pentest Governance",
     linkedin: "https://www.linkedin.com/in/denilson-fran%C3%A7a-7a959b191/",
     image: "/images/team/ulysses-moniz.png",
   },

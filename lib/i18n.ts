@@ -174,7 +174,7 @@ export const translations: Record<Language, Translation> = {
       confidentialAlt: "Perfil confidencial",
       photoAlt: "Foto de",
       roles: [
-        "Fundador e Analista de Segurança da Informação",
+        "Fundador · Security Program Coordinator | Vulnerability Management & Pentest Governance",
         "Especialista em Segurança da Informação e Redes",
         "Cientista de Dados",
         "Analista de Dados",
@@ -203,7 +203,7 @@ export const translations: Record<Language, Translation> = {
         "Nossa equipe está pronta para atender suas necessidades de segurança cibernética. Entre em contato e agende uma avaliação gratuita.",
       emailLabel: "E-mail",
       founderLabel: "Fundador",
-      founderValue: "Denilson França - Fundador e Analista de Segurança da Informação",
+      founderValue: "Denilson França - Fundador · Security Program Coordinator | Vulnerability Management & Pentest Governance",
       form: {
         name: "Nome",
         namePlaceholder: "Seu nome",
@@ -316,7 +316,7 @@ export const translations: Record<Language, Translation> = {
       confidentialAlt: "Confidential profile",
       photoAlt: "Photo of",
       roles: [
-        "Founder and Information Security Analyst",
+        "Founder · Security Program Coordinator | Vulnerability Management & Pentest Governance",
         "Information Security and Networks Specialist",
         "Data Scientist",
         "Data Analyst",
@@ -345,7 +345,7 @@ export const translations: Record<Language, Translation> = {
         "Our team is ready to meet your cybersecurity needs. Get in touch and schedule a free assessment.",
       emailLabel: "Email",
       founderLabel: "Founder",
-      founderValue: "Denilson França - Founder and Information Security Analyst",
+      founderValue: "Denilson França - Founder · Security Program Coordinator | Vulnerability Management & Pentest Governance",
       form: {
         name: "Name",
         namePlaceholder: "Your name",
@@ -458,7 +458,7 @@ export const translations: Record<Language, Translation> = {
       confidentialAlt: "Perfil confidencial",
       photoAlt: "Foto de",
       roles: [
-        "Fundador y Analista de Seguridad de la Información",
+        "Fundador · Security Program Coordinator | Vulnerability Management & Pentest Governance",
         "Especialista en Seguridad de la Información y Redes",
         "Científico de Datos",
         "Analista de Datos",
@@ -487,7 +487,7 @@ export const translations: Record<Language, Translation> = {
         "Nuestro equipo está listo para atender sus necesidades de seguridad cibernética. Póngase en contacto y agende una evaluación gratuita.",
       emailLabel: "Correo",
       founderLabel: "Fundador",
-      founderValue: "Denilson França - Fundador y Analista de Seguridad de la Información",
+      founderValue: "Denilson França - Fundador · Security Program Coordinator | Vulnerability Management & Pentest Governance",
       form: {
         name: "Nombre",
         namePlaceholder: "Su nombre",
