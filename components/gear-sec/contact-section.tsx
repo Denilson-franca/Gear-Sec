@@ -5,7 +5,7 @@ import { useRef, useState } from "react"
 import { Send, Mail, Linkedin } from "lucide-react"
 import { useLanguage } from "./language-provider"
 
-const FORMSUBMIT_ID = "6582fc385d101912e4be6da15ef0860e"
+const WEB3FORMS_ACCESS_KEY = "2d4d8015-5351-4353-a51d-45bff373aae4"
 
 export function ContactSection() {
   const ref = useRef<HTMLDivElement>(null)
@@ -31,28 +31,32 @@ export function ContactSection() {
     const company = ((formData.get("company") as string) || "").trim()
     const message = ((formData.get("message") as string) || "").trim()
 
+    const controller = new AbortController()
+    const timeout = setTimeout(() => controller.abort(), 20000)
+
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${FORMSUBMIT_ID}`, {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `Novo contato pelo site - ${name}`,
+          from_name: "Site Gear Sec",
+          replyto: email,
           Nome: name,
           "E-mail": email,
           Empresa: company || "Não informada",
           Mensagem: message,
-          _replyto: email,
-          _subject: `Novo contato pelo site - ${name}`,
-          _template: "table",
-          _captcha: "false",
         }),
+        signal: controller.signal,
       })
 
       const result = await response.json().catch(() => ({}))
 
-      if (response.ok && String(result.success) === "true") {
+      if (response.ok && result.success === true) {
         alert(t.contact.alerts.success)
         form.reset()
       } else {
@@ -61,6 +65,7 @@ export function ContactSection() {
     } catch {
       alert(t.contact.alerts.connectionError)
     } finally {
+      clearTimeout(timeout)
       setIsSubmitting(false)
     }
   }
