@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react"
 
 type Hex = { x: number; y: number; z: number; r: number; s: number; ph: number }
+type PNode = { x: number; y: number; vx: number; vy: number; r: number }
 
 export function AnimatedBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -27,6 +28,97 @@ export function AnimatedBackground() {
       ph: Math.random() * Math.PI * 2,
     }))
 
+    const mouse = { x: -9999, y: -9999, active: false }
+    let nodes: PNode[] = []
+
+    const seed = () => {
+      const count = Math.round(Math.min(110, Math.max(40, (W * H) / 16000)))
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: 0.8 + Math.random() * 1.4,
+      }))
+    }
+
+    const plexus = () => {
+      const link = 120
+      const reach = 190
+      for (const n of nodes) {
+        if (mouse.active) {
+          const dx = mouse.x - n.x
+          const dy = mouse.y - n.y
+          const d = Math.hypot(dx, dy)
+          if (d < reach && d > 1) {
+            n.vx += (dx / d) * 0.012
+            n.vy += (dy / d) * 0.012
+          }
+        }
+        n.vx *= 0.985
+        n.vy *= 0.985
+        const sp = Math.hypot(n.vx, n.vy)
+        if (sp < 0.08) {
+          n.vx += (Math.random() - 0.5) * 0.05
+          n.vy += (Math.random() - 0.5) * 0.05
+        }
+        n.x += n.vx
+        n.y += n.vy
+        if (n.x < -20) n.x = W + 20
+        if (n.x > W + 20) n.x = -20
+        if (n.y < -20) n.y = H + 20
+        if (n.y > H + 20) n.y = -20
+      }
+      ctx.lineWidth = 0.6
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i]
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j]
+          const dx = a.x - b.x
+          if (dx > link || dx < -link) continue
+          const dy = a.y - b.y
+          const d = Math.hypot(dx, dy)
+          if (d < link) {
+            ctx.strokeStyle = `rgba(255,80,130,${0.1 * (1 - d / link)})`
+            ctx.beginPath()
+            ctx.moveTo(a.x, a.y)
+            ctx.lineTo(b.x, b.y)
+            ctx.stroke()
+          }
+        }
+      }
+      if (mouse.active) {
+        ctx.lineWidth = 0.9
+        for (const n of nodes) {
+          const d = Math.hypot(mouse.x - n.x, mouse.y - n.y)
+          if (d < reach) {
+            const k = 1 - d / reach
+            ctx.strokeStyle = `rgba(255,255,255,${0.45 * k})`
+            ctx.beginPath()
+            ctx.moveTo(mouse.x, mouse.y)
+            ctx.lineTo(n.x, n.y)
+            ctx.stroke()
+          }
+        }
+      }
+      for (const n of nodes) {
+        const near = mouse.active ? Math.max(0, 1 - Math.hypot(mouse.x - n.x, mouse.y - n.y) / reach) : 0
+        ctx.fillStyle = near > 0 ? `rgba(255,255,255,${0.5 + 0.5 * near})` : "rgba(255,90,140,0.55)"
+        ctx.beginPath()
+        ctx.arc(n.x, n.y, n.r + near * 1.2, 0, Math.PI * 2)
+        ctx.fill()
+      }
+    }
+
+    const onMove = (e: PointerEvent) => {
+      mouse.x = e.clientX
+      mouse.y = e.clientY
+      mouse.active = e.pointerType === "mouse"
+    }
+    const onLeave = () => {
+      mouse.active = false
+    }
+
     const size = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       W = window.innerWidth
@@ -34,6 +126,7 @@ export function AnimatedBackground() {
       cv.width = W * dpr
       cv.height = H * dpr
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      seed()
     }
 
     const hex = (x: number, y: number, r: number, a: number) => {
@@ -122,6 +215,8 @@ export function AnimatedBackground() {
       ctx.fillStyle = "rgba(10,10,10,0.38)"
       ctx.fillRect(0, 0, W, H)
 
+      plexus()
+
       if (reduce) cancelAnimationFrame(raf)
     }
 
@@ -132,12 +227,16 @@ export function AnimatedBackground() {
 
     size()
     window.addEventListener("resize", size)
+    window.addEventListener("pointermove", onMove, { passive: true })
+    document.documentElement.addEventListener("pointerleave", onLeave)
     document.addEventListener("visibilitychange", onVisibility)
     raf = requestAnimationFrame(frame)
 
     return () => {
       cancelAnimationFrame(raf)
       window.removeEventListener("resize", size)
+      window.removeEventListener("pointermove", onMove)
+      document.documentElement.removeEventListener("pointerleave", onLeave)
       document.removeEventListener("visibilitychange", onVisibility)
     }
   }, [])

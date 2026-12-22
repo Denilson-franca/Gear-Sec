@@ -1,116 +1,120 @@
 "use client"
 
-import { motion, useInView } from "framer-motion"
-import { useRef } from "react"
-import { Shield, Eye, Search, Users } from "lucide-react"
 import Link from "next/link"
+import type { ReactNode } from "react"
+import { ArrowUpRight } from "lucide-react"
+import { s } from "@/lib/i18n-site"
+import { Reveal, SectionHeading } from "./ui"
 
-const services = [
-  {
-    number: "1",
-    title: "Firewall Avançado",
-    description: "Proteção de rede de última geração com análise de tráfego em tempo real e bloqueio automático de ameaças.",
-    icon: Shield,
-    href: "/servicos/firewall",
-  },
-  {
-    number: "2",
-    title: "Monitoramento 24/7",
-    description: "Vigilância contínua dos seus sistemas com alertas instantâneos e resposta rápida a incidentes.",
-    icon: Eye,
-    href: "/servicos/monitoramento",
-  },
-  {
-    number: "3",
-    title: "Auditoria Inteligente",
-    description: "Análise profunda de vulnerabilidades e conformidade com relatórios detalhados e recomendações.",
-    icon: Search,
-    href: "/servicos/auditoria",
-  },
-  {
-    number: "4",
-    title: "Consultoria Especializada",
-    description: "Equipe de especialistas dedicados para desenvolver estratégias de segurança personalizadas.",
-    icon: Users,
-    href: "/servicos/consultoria",
-  },
-]
+const G = "url(#svc-g)"
+
+const art: Record<number, ReactNode> = {
+  0: (
+    <g fill="none" stroke={G} strokeWidth="2">
+      <circle cx="100" cy="100" r="70" />
+      <circle cx="100" cy="100" r="44" strokeOpacity="0.7" />
+      <circle cx="100" cy="100" r="16" />
+      <path d="M100 10v40M100 150v40M10 100h40M150 100h40" />
+      <circle cx="122" cy="82" r="4" fill="#ff1a5c" stroke="none" />
+    </g>
+  ),
+  1: (
+    <g fill="none" stroke={G} strokeWidth="2">
+      <path d="M100 100 L100 28" strokeOpacity="0.9" />
+      <path d="M100 100 A72 72 0 0 1 162 64" strokeWidth="10" strokeOpacity="0.25" />
+      <circle cx="100" cy="100" r="72" />
+      <circle cx="100" cy="100" r="48" strokeOpacity="0.6" />
+      <circle cx="100" cy="100" r="24" strokeOpacity="0.4" />
+      <circle cx="140" cy="70" r="5" fill="#ff1a5c" stroke="none" />
+      <circle cx="70" cy="128" r="4" fill="#ffb3c7" stroke="none" />
+    </g>
+  ),
+  2: (
+    <g fill="none" stroke={G} strokeWidth="2">
+      <rect x="30" y="40" width="140" height="92" rx="8" />
+      <path d="M100 132v26M70 158h60" />
+      <path d="M52 70h50M52 88h80M52 106h36" strokeOpacity="0.6" />
+      <path d="M140 64 l12 0 -4 8z" fill="#ff1a5c" stroke="none" />
+    </g>
+  ),
+  3: (
+    <g fill="none" stroke={G} strokeWidth="2">
+      <path d="M58 28h62l26 26v118H58z" />
+      <path d="M120 28v26h26" />
+      <rect x="82" y="104" width="40" height="32" rx="4" />
+      <path d="M90 104v-10a12 12 0 0 1 24 0v10" />
+      <path d="M72 66h40M72 80h56" strokeOpacity="0.5" />
+    </g>
+  ),
+  4: (
+    <g fill="none" stroke={G} strokeWidth="2">
+      <path d="M30 60h140M30 92h140M30 124h140M30 156h140" strokeOpacity="0.5" />
+      <path d="M70 60v32M130 60v32M50 92v32M110 92v32M160 92v32M70 124v32M130 124v32" strokeOpacity="0.5" />
+      <path d="M100 36 L140 50 V84 C140 110 122 126 100 136 C78 126 60 110 60 84 V50 Z" fill="#14060a" />
+      <path d="M84 86 l11 11 22 -24" stroke="#ff1a5c" strokeWidth="3" />
+    </g>
+  ),
+  5: (
+    <g fill="none" stroke={G} strokeWidth="2">
+      <rect x="28" y="52" width="144" height="96" rx="8" />
+      <path d="M30 56 L100 108 L170 56" />
+      <circle cx="152" cy="140" r="22" fill="#14060a" />
+      <path d="M142 140 l7 7 13 -14" stroke="#ff1a5c" strokeWidth="3" />
+    </g>
+  ),
+}
+
+const hrefs: Record<number, string> = {
+  1: "/servicos/auditoria",
+  4: "/servicos/firewall",
+}
 
 export function ServicesSection() {
-  const ref = useRef<HTMLDivElement>(null)
-  const isInView = useInView(ref, { once: true, margin: "-100px" })
-
   return (
-    <section
-      ref={ref}
-      id="servicos"
-      className="relative min-h-screen py-20 px-4 overflow-hidden"
-    >
-      <div className="max-w-6xl mx-auto relative z-10">
-        {/* Section Title */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <h2 className="font-display text-3xl md:text-5xl font-extrabold tracking-tight text-white mb-4">
-            Nossos Serviços
-          </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto">
-            Soluções completas em segurança cibernética para proteger sua empresa contra ameaças digitais
-          </p>
-        </motion.div>
+    <section id="servicos" className="relative px-4 py-24 md:py-32">
+      <svg width="0" height="0" className="absolute">
+        <defs>
+          <linearGradient id="svc-g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#ffd1dd" />
+            <stop offset="100%" stopColor="#ff1a5c" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading label={s.services.label} title={s.services.title} sub={s.services.sub} />
 
-        {/* Services Grid */}
-        <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
-          {services.map((service, index) => (
-            <motion.div
-              key={service.title}
-              initial={{ opacity: 0, y: 50, rotateY: -10 }}
-              animate={isInView ? { opacity: 1, y: 0, rotateY: 0 } : {}}
-              transition={{ duration: 0.6, delay: index * 0.15 }}
-              className="group relative"
-            >
-              <div className="relative bg-[#121212]/80 backdrop-blur-sm border border-[#ff1a5c]/20 rounded-xl p-6 h-full overflow-hidden transition-all duration-500 hover:border-[#ff1a5c]/60 hover:shadow-[0_0_30px_rgba(255,26,92,0.2)]">
-                {/* Number watermark */}
-                <span className="absolute -right-4 -top-4 font-display text-[120px] font-bold text-[#ff1a5c]/5 select-none pointer-events-none">
-                  {service.number}
-                </span>
-
-                {/* Icon */}
-                <div className="relative mb-4">
-                  <div className="w-12 h-12 rounded-lg bg-[#ff1a5c]/10 flex items-center justify-center border border-[#ff1a5c]/30 group-hover:bg-[#ff1a5c]/20 group-hover:border-[#ff1a5c]/50 transition-all duration-300">
-                    <service.icon className="w-6 h-6 text-[#ff1a5c]" />
-                  </div>
-                </div>
-
-                {/* Content */}
-                <h3 className="font-display text-xl font-semibold text-white mb-3 group-hover:text-[#ff1a5c] transition-colors duration-300">
-                  {service.title}
-                </h3>
-                <p className="text-gray-400 text-sm leading-relaxed mb-6">
-                  {service.description}
-                </p>
-
-                {/* Button */}
-                <Link href={service.href}>
-                  <motion.button
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="px-6 py-2.5 bg-transparent border border-[#ff1a5c] text-[#ff1a5c] rounded-lg font-medium text-sm hover:bg-[#ff1a5c] hover:text-white transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,26,92,0.4)]"
+        <div className="mt-16 grid gap-4 md:grid-cols-3">
+          {s.services.items.map((item, i) => {
+            const wide = i === 0 || i === 3 || i === 4
+            const href = hrefs[i] ?? "/#contato"
+            return (
+              <Reveal key={item.t} delay={(i % 3) * 0.08} className={wide ? "md:col-span-2" : ""}>
+                <div className="gs-card-red gs-noise group relative flex h-full min-h-[300px] flex-col overflow-hidden rounded-2xl border border-white/10 p-7 transition-colors hover:border-[#ff1a5c]/50">
+                  <div className="font-tech text-[12px] font-semibold tracking-[0.2em] text-white/40">0{i + 1}</div>
+                  <h3 className="mt-3 max-w-[16ch] font-display text-[1.65rem] font-light leading-[1.15] tracking-[-0.01em] text-white">
+                    {item.t}
+                  </h3>
+                  <p className={`relative z-10 mt-3 text-[14px] leading-relaxed text-white/65 ${wide ? "max-w-md" : "max-w-[34ch]"}`}>
+                    {item.d}
+                  </p>
+                  <Link
+                    href={href}
+                    className="relative z-10 mt-auto inline-flex w-fit items-center gap-1.5 rounded-lg border border-white/25 px-4 py-2 text-[13px] text-white transition-colors hover:border-white hover:bg-white hover:text-black"
                   >
-                    Saiba Mais
-                  </motion.button>
-                </Link>
-
-                {/* Corner decoration */}
-                <div className="absolute bottom-0 right-0 w-20 h-20 overflow-hidden">
-                  <div className="absolute bottom-[-40px] right-[-40px] w-20 h-20 border border-[#ff1a5c]/20 rounded-full" />
+                    {s.services.more}
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+                  <svg
+                    viewBox="0 0 200 200"
+                    className={`pointer-events-none absolute transition-transform duration-700 group-hover:scale-105 group-hover:-rotate-3 ${wide ? "-bottom-6 -right-4 h-48 w-48 opacity-80 md:h-60 md:w-60" : "-bottom-12 -right-12 h-44 w-44 opacity-40"}`}
+                    aria-hidden="true"
+                  >
+                    {art[i]}
+                  </svg>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+              </Reveal>
+            )
+          })}
         </div>
       </div>
     </section>

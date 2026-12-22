@@ -1,8 +1,8 @@
 "use client"
 
-import { motion, useInView } from "framer-motion"
-import { useRef } from "react"
 import { Linkedin } from "lucide-react"
+import { s } from "@/lib/i18n-site"
+import { Reveal, SectionHeading } from "./ui"
 
 const team = [
   {
@@ -45,77 +45,44 @@ const team = [
 ]
 
 export function TeamSection() {
-  const ref = useRef<HTMLDivElement>(null)
-  const isInView = useInView(ref, { once: true, margin: "-100px" })
-
   return (
-    <section
-      ref={ref}
-      id="equipe"
-      className="relative py-20 px-4 overflow-hidden"
-    >
-      <div className="max-w-6xl mx-auto relative z-10">
-        {/* Section Title */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <h2 className="font-display text-3xl md:text-5xl font-extrabold tracking-tight text-white mb-4">
-            Nossa Equipe de Especialistas
-          </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto">
-            Profissionais experientes e certificados dedicados à proteção da sua empresa
-          </p>
-        </motion.div>
-
-        {/* Team Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+    <section id="equipe" className="relative px-4 py-24 md:py-32">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading
+          label={s.team.label}
+          title={s.team.title}
+          sub="Profissionais experientes e certificados dedicados à proteção da sua empresa"
+        />
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {team.map((member, index) => (
-            <motion.div
-              key={member.name + index}
-              initial={{ opacity: 0, y: 50 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: index * 0.12 }}
-              className="group relative"
-            >
-              <div className="relative bg-[#121212]/80 backdrop-blur-sm border border-[#ff1a5c]/20 rounded-xl p-6 h-full flex flex-col items-center text-center overflow-hidden transition-all duration-500 hover:border-[#ff1a5c]/60 hover:shadow-[0_0_30px_rgba(255,26,92,0.2)]">
-                {/* Avatar */}
-                <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-[#ff1a5c]/30 mb-4 group-hover:border-[#ff1a5c]/60 transition-all duration-300 shadow-[0_0_20px_rgba(255,26,92,0.15)] group-hover:shadow-[0_0_25px_rgba(255,26,92,0.35)]">
+            <Reveal key={member.name + index} delay={(index % 3) * 0.08}>
+              <div className="group flex h-full items-center gap-5 rounded-2xl border border-white/10 bg-[#121012]/70 p-5 transition-colors hover:border-[#ff1a5c]/40">
+                <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-white/5 ring-1 ring-white/10">
                   <img
                     src={member.image || "/placeholder.svg"}
                     alt={member.confidential ? "Perfil confidencial" : `Foto de ${member.name}`}
-                    className="w-full h-full object-cover"
+                    className={`h-full w-full object-cover transition duration-500 group-hover:scale-105 ${member.confidential ? "" : "grayscale group-hover:grayscale-0"}`}
                   />
                 </div>
-
-                {/* Name & Role */}
-                <h3 className="font-display text-lg font-semibold text-white mb-2 group-hover:text-[#ff1a5c] transition-colors duration-300">
-                  {member.name}
-                </h3>
-                <p className="text-gray-400 text-sm leading-relaxed mb-5 flex-1">
-                  {member.role}
-                </p>
-
-                {/* LinkedIn */}
-                {member.linkedin ? (
-                  <a
-                    href={member.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#ff1a5c]/40 text-[#ff1a5c] text-sm font-medium hover:bg-[#ff1a5c] hover:text-white transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,26,92,0.4)]"
-                  >
-                    <Linkedin className="w-4 h-4" />
-                    LinkedIn
-                  </a>
-                ) : (
-                  <span className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#2a2a2a] text-gray-600 text-sm font-medium cursor-not-allowed">
-                    Perfil Confidencial
-                  </span>
-                )}
+                <div className="min-w-0">
+                  <h3 className="truncate text-[16px] font-medium text-white">{member.name}</h3>
+                  <p className="mt-1 text-[13px] leading-snug text-white/50">{member.role}</p>
+                  {member.linkedin ? (
+                    <a
+                      href={member.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center gap-1.5 text-[13px] text-[#ff7aa0] hover:text-white"
+                    >
+                      <Linkedin className="h-3.5 w-3.5" />
+                      LinkedIn
+                    </a>
+                  ) : (
+                    <span className="mt-3 inline-flex text-[13px] text-white/35">Perfil Confidencial</span>
+                  )}
+                </div>
               </div>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -1,41 +1,38 @@
 "use client"
 
-import { Sidebar } from "@/components/gear-sec/sidebar"
+import { SiteHeader } from "@/components/gear-sec/site-header"
 import { HeroSection } from "@/components/gear-sec/hero-section"
-import { SpecialtiesSection } from "@/components/gear-sec/specialties-section"
+import { ReportShowcase } from "@/components/gear-sec/report-showcase"
+import { CertMarquee, CertificationsSection } from "@/components/gear-sec/certifications-section"
 import { ServicesSection } from "@/components/gear-sec/services-section"
-import { AboutSection } from "@/components/gear-sec/about-section"
-import { TeamSection } from "@/components/gear-sec/team-section"
+import { TrainingSection } from "@/components/gear-sec/training-section"
+import { ApproachSection } from "@/components/gear-sec/approach-section"
 import { WhyChooseSection } from "@/components/gear-sec/why-choose-section"
+import { TeamSection } from "@/components/gear-sec/team-section"
+import { ImpactSection, CtaBand, Footer } from "@/components/gear-sec/closing-sections"
 import { ContactSection } from "@/components/gear-sec/contact-section"
-import { Footer } from "@/components/gear-sec/footer"
-import { FloatingLogo } from "@/components/gear-sec/floating-logo"
-import { LanguageSwitcher } from "@/components/gear-sec/language-switcher"
 import { LanguageSync } from "@/components/gear-sec/language-sync"
 
 export default function GearSecPage() {
   return (
-    <div className="relative min-h-screen text-white">
-      <LanguageSwitcher />
+    <div className="relative min-h-screen overflow-x-clip text-white">
       <LanguageSync />
-
-      {/* Floating Logo */}
-      <FloatingLogo />
-      
-      {/* Sidebar Navigation */}
-      <Sidebar />
-
-      {/* Main Content */}
-      <main className="relative lg:ml-56">
+      <SiteHeader />
+      <main className="relative">
         <HeroSection />
-        <SpecialtiesSection />
+        <ReportShowcase />
+        <CertMarquee />
         <ServicesSection />
-        <AboutSection />
-        <TeamSection />
+        <TrainingSection />
+        <ApproachSection />
+        <CertificationsSection />
         <WhyChooseSection />
+        <TeamSection />
+        <ImpactSection />
+        <CtaBand />
         <ContactSection />
-        <Footer />
       </main>
+      <Footer />
     </div>
   )
 }

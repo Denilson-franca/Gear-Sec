@@ -74,7 +74,7 @@ export function ContactSection() {
     <section
       ref={ref}
       id="contato"
-      className="relative min-h-screen py-20 px-4 overflow-hidden"
+      className="relative px-4 py-24 md:py-32"
     >
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Section Title */}
@@ -84,10 +84,10 @@ export function ContactSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="font-display text-3xl md:text-5xl font-extrabold tracking-tight text-white mb-4">
+          <h2 className="font-display text-[2rem] md:text-[3rem] font-light leading-[1.1] tracking-[-0.02em] text-white mb-5">
             Contato
           </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto">
+          <p className="text-white/60 text-base md:text-lg max-w-2xl mx-auto">
             Entre em contato conosco e descubra como podemos proteger sua empresa
           </p>
         </motion.div>
@@ -101,7 +101,7 @@ export function ContactSection() {
             className="space-y-8"
           >
             <div>
-              <h3 className="font-display text-2xl font-semibold text-white mb-6">
+              <h3 className="font-display text-2xl font-light text-white mb-4">
                 Fale Conosco
               </h3>
               <p className="text-gray-400 leading-relaxed">
@@ -136,7 +136,7 @@ export function ContactSection() {
                     initial={{ opacity: 0, x: -20 }}
                     animate={isInView ? { opacity: 1, x: 0 } : {}}
                     transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
-                    className="flex items-center gap-4 p-4 rounded-lg bg-[#1a1a1a]/50 border border-[#2a2a2a] hover:border-[#ff1a5c]/30 hover:bg-[#1a1a1a]/80 transition-colors duration-300 cursor-pointer"
+                    className="flex items-center gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/10 hover:border-[#ff1a5c]/30 hover:bg-[#1a1a1a]/80 transition-colors duration-300 cursor-pointer"
                   >
                     {content}
                   </motion.a>
@@ -146,7 +146,7 @@ export function ContactSection() {
                     initial={{ opacity: 0, x: -20 }}
                     animate={isInView ? { opacity: 1, x: 0 } : {}}
                     transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
-                    className="flex items-center gap-4 p-4 rounded-lg bg-[#1a1a1a]/50 border border-[#2a2a2a] hover:border-[#ff1a5c]/30 transition-colors duration-300"
+                    className="flex items-center gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/10 hover:border-[#ff1a5c]/30 transition-colors duration-300"
                   >
                     {content}
                   </motion.div>
@@ -161,52 +161,52 @@ export function ContactSection() {
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-6 rounded-2xl border border-white/10 bg-[#0e0a0c]/80 p-6 backdrop-blur md:p-8">
               <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="name" className="block text-sm text-gray-400 mb-2">Nome</label>
+                  <label htmlFor="name" className="block text-sm text-white/55 mb-2">Nome</label>
                   <input
                     type="text"
                     id="name"
                     name="name"
                     required
-                    className="w-full px-4 py-3 rounded-lg bg-[#1a1a1a] border border-[#2a2a2a] text-white placeholder-gray-500 focus:border-[#ff1a5c] focus:ring-1 focus:ring-[#ff1a5c] focus:outline-none transition-colors duration-300"
+                    className="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 text-white placeholder-gray-500 focus:border-[#ff1a5c] focus:ring-1 focus:ring-[#ff1a5c] focus:outline-none transition-colors duration-300"
                     placeholder="Seu nome"
                   />
                 </div>
                 <div>
-                  <label htmlFor="email" className="block text-sm text-gray-400 mb-2">E-mail</label>
+                  <label htmlFor="email" className="block text-sm text-white/55 mb-2">E-mail</label>
                   <input
                     type="email"
                     id="email"
                     name="email"
                     required
-                    className="w-full px-4 py-3 rounded-lg bg-[#1a1a1a] border border-[#2a2a2a] text-white placeholder-gray-500 focus:border-[#ff1a5c] focus:ring-1 focus:ring-[#ff1a5c] focus:outline-none transition-colors duration-300"
+                    className="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 text-white placeholder-gray-500 focus:border-[#ff1a5c] focus:ring-1 focus:ring-[#ff1a5c] focus:outline-none transition-colors duration-300"
                     placeholder="seu@email.com"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="company" className="block text-sm text-gray-400 mb-2">Empresa</label>
+                <label htmlFor="company" className="block text-sm text-white/55 mb-2">Empresa</label>
                 <input
                   type="text"
                   id="company"
                   name="company"
-                  className="w-full px-4 py-3 rounded-lg bg-[#1a1a1a] border border-[#2a2a2a] text-white placeholder-gray-500 focus:border-[#ff1a5c] focus:ring-1 focus:ring-[#ff1a5c] focus:outline-none transition-colors duration-300"
+                  className="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 text-white placeholder-gray-500 focus:border-[#ff1a5c] focus:ring-1 focus:ring-[#ff1a5c] focus:outline-none transition-colors duration-300"
                   placeholder="Nome da sua empresa"
                 />
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-sm text-gray-400 mb-2">Mensagem</label>
+                <label htmlFor="message" className="block text-sm text-white/55 mb-2">Mensagem</label>
                 <textarea
                   id="message"
                   name="message"
                   rows={5}
                   required
-                  className="w-full px-4 py-3 rounded-lg bg-[#1a1a1a] border border-[#2a2a2a] text-white placeholder-gray-500 focus:border-[#ff1a5c] focus:ring-1 focus:ring-[#ff1a5c] focus:outline-none transition-colors duration-300 resize-none"
+                  className="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 text-white placeholder-gray-500 focus:border-[#ff1a5c] focus:ring-1 focus:ring-[#ff1a5c] focus:outline-none transition-colors duration-300 resize-none"
                   placeholder="Como podemos ajudar?"
                 />
               </div>
@@ -216,7 +216,7 @@ export function ContactSection() {
                 disabled={isSubmitting}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="w-full py-4 px-6 bg-[#ff1a5c] text-white font-semibold rounded-lg flex items-center justify-center gap-2 hover:bg-[#e01550] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 shadow-[0_0_20px_rgba(255,26,92,0.3)] hover:shadow-[0_0_30px_rgba(255,26,92,0.5)]"
+                className="w-full py-4 px-6 bg-[#ff1a5c] text-white font-semibold rounded-lg flex items-center justify-center gap-2 hover:bg-[#e01550] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 shadow-[0_10px_30px_-10px_rgba(255,26,92,0.8)]"
               >
                 {isSubmitting ? (
                   <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />

@@ -2,6 +2,7 @@
 
 import { useEffect } from "react"
 import { translations } from "@/lib/i18n"
+import { siteText } from "@/lib/i18n-site"
 import { useLanguage } from "./language-provider"
 
 const textAttributes = ["placeholder", "aria-label", "title", "alt"]
@@ -30,6 +31,7 @@ function buildTranslationMap(language: "pt" | "en" | "es") {
   }
 
   visit(translations.pt, translations[language])
+  visit(siteText.pt, siteText[language])
   return map
 }
 
@@ -46,7 +48,7 @@ export function LanguageSync() {
       let node: Node | null
 
       while ((node = walker.nextNode())) {
-        if (node.parentElement?.closest("script, style, noscript")) continue
+        if (node.parentElement?.closest("script, style, noscript, [data-no-i18n]")) continue
         textNodes.push(node as Text)
       }
 
