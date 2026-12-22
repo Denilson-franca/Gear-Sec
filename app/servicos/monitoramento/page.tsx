@@ -33,7 +33,7 @@ const benefits = [
 
 export default function MonitoramentoPage() {
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white">
+    <div className="relative min-h-screen text-white">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#2a2a2a]">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
@@ -44,7 +44,7 @@ export default function MonitoramentoPage() {
             <ArrowLeft className="w-5 h-5" />
             <span className="font-medium">Voltar</span>
           </Link>
-          <span className="font-[var(--font-orbitron)] text-xl font-bold text-[#ff1a5c] drop-shadow-[0_0_20px_rgba(255,26,92,0.8)]">
+          <span className="font-display text-xl font-bold text-[#ff1a5c]">
             Gear Sec
           </span>
         </div>
@@ -62,7 +62,7 @@ export default function MonitoramentoPage() {
             <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-[#ff1a5c]/10 flex items-center justify-center border border-[#ff1a5c]/30">
               <Eye className="w-10 h-10 text-[#ff1a5c]" />
             </div>
-            <h1 className="font-[var(--font-orbitron)] text-4xl md:text-5xl lg:text-6xl font-bold text-[#ff1a5c] drop-shadow-[0_0_30px_rgba(255,26,92,0.6)] mb-6">
+            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6">
               Monitoramento 24/7
             </h1>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
@@ -81,7 +81,7 @@ export default function MonitoramentoPage() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="bg-[#121212]/80 backdrop-blur-sm border border-[#ff1a5c]/20 rounded-2xl p-8 md:p-12 mb-12"
           >
-            <h2 className="font-[var(--font-orbitron)] text-2xl md:text-3xl font-bold text-white mb-6">
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-white mb-6">
               Proteção que Nunca Dorme
             </h2>
             <p className="text-gray-300 text-lg leading-relaxed mb-6">
@@ -107,7 +107,7 @@ export default function MonitoramentoPage() {
                     <service.icon className="w-7 h-7 text-[#ff1a5c]" />
                   </div>
                   <div>
-                    <h3 className="font-[var(--font-orbitron)] text-xl font-semibold text-white mb-4">
+                    <h3 className="font-display text-xl font-semibold text-white mb-4">
                       {service.title}
                     </h3>
                     <p className="text-gray-300 leading-relaxed">
@@ -126,7 +126,7 @@ export default function MonitoramentoPage() {
             transition={{ duration: 0.8, delay: 0.6 }}
             className="bg-[#121212]/80 backdrop-blur-sm border border-[#ff1a5c]/20 rounded-2xl p-8 md:p-12"
           >
-            <h2 className="font-[var(--font-orbitron)] text-2xl md:text-3xl font-bold text-white mb-8">
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-white mb-8">
               Benefícios do Monitoramento
             </h2>
             <div className="grid md:grid-cols-2 gap-4">

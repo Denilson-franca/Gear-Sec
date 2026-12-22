@@ -1,12 +1,20 @@
 import type { Metadata } from 'next'
-import { Orbitron, Inter } from 'next/font/google'
+import { Archivo, Inter, Chakra_Petch } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { LanguageProvider } from '@/components/gear-sec/language-provider'
+import { AnimatedBackground } from '@/components/gear-sec/animated-background'
 
-const orbitron = Orbitron({ 
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: '--font-orbitron'
+  weight: ["300", "400", "500", "600", "700"],
+  variable: '--font-archivo'
+});
+
+const chakra = Chakra_Petch({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: '--font-chakra'
 });
 
 const inter = Inter({ 
@@ -15,8 +23,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Gear Sec - Segurança | Proteção Cibernética para Empresas • Denilson França",
-  description: "Segurança cibernética profissional. Entre em contato e proteja sua empresa agora.",
+  title: "Gear Sec | Pentest, Gestão de Vulnerabilidades e Treinamentos em Cibersegurança",
+  description: "Pentest, gestão de vulnerabilidades, LGPD e treinamentos com ataques reais em ambiente controlado para equipes de empresas.",
   icons: { 
     icon: "/favicon.ico",
     apple: "/apple-icon.png",
@@ -35,7 +43,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" className="dark">
-      <body className={`${orbitron.variable} ${inter.variable} font-sans antialiased bg-[#0a0a0a] text-white`}>
+      <body className={`${archivo.variable} ${inter.variable} ${chakra.variable} font-sans antialiased bg-[#0a0a0a] text-white`}>
+        <AnimatedBackground />
         <LanguageProvider>{children}</LanguageProvider>
         <Analytics />
       </body>
